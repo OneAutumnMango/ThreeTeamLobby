@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ThreeTeamLobby</AssemblyName>
+    <RootNamespace>ThreeTeamLobby</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>lib/BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>lib/0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="MageQuitModFramework">
+      <HintPath>lib/MageQuitModFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>lib/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>lib/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>lib/UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>lib/Assembly-CSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <PropertyGroup>
+    <BepInExPluginDir>
+      C:\Program Files (x86)\Steam\steamapps\common\MageQuit\BepInEx\plugins
+    </BepInExPluginDir>
+  </PropertyGroup>
+
+  <Target Name="CopyToBepInEx"
+          AfterTargets="Build"
+          Condition="Exists('$(BepInExPluginDir)')">
+    <ItemGroup>
+      <PluginDlls Include="$(OutputPath)ThreeTeamLobby.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginDlls)"
+          DestinationFolder="$(BepInExPluginDir)" />
+  </Target>
+
+</Project>
